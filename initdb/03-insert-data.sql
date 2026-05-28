@@ -1,9 +1,4 @@
--- Active: 1772721397266@@127.0.0.1@5432@infradon
-
-
 -- ___________________________________ Inventaire insert ____________________________________
-
-SELECT * from stg_inventaire;
 
 -- insert lieu into table type-lieux from stg_inventaire
 INSERT INTO type_lieux (nom)
@@ -59,8 +54,6 @@ JOIN type_materiaux tmat ON LOWER(TRIM(tmat.nom)) = LOWER(TRIM(s.materiau))
 JOIN type_etats te       ON LOWER(TRIM(te.nom)) = LOWER(TRIM(s.etat));
 
 -- ___________________________________ Intervention insert ____________________________________
-
-SELECT * from stg_intervention;
 
 -- insert data into table techniciens from stg_intervention
 INSERT INTO techniciens (nom, prenom)

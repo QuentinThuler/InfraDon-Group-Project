@@ -297,4 +297,7 @@ RECOMMANDATION : Privilégier le MÉTAL pour les futurs remplacements
 2. COÛT DE MAINTENANCE RÉDUIT
    - Moins d'interventions nécessaires sur le métal
    - Résistance supérieure aux intempéries
+
+
+   +++ METRE RöSULATT DES VUES
 */

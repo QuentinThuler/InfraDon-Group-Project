@@ -15,16 +15,6 @@ BEGIN;
 DROP SCHEMA public CASCADE;
 CREATE SCHEMA public;
 
-create table fournisseurs (
-     id serial not null,
-     nom_entreprise varchar(100) not null,
-     contact varchar(50),
-     email varchar(255),
-     telephone varchar(25) not null,
-     remarque varchar(500),
-     constraint ID_fournisseurs primary key (id));
-
--- description surrpimée car pas demandée
 create table techniciens (
      id serial not null,
      nom varchar(50),
@@ -88,11 +78,6 @@ create table interventions (
      id_type_intervention integer not null,
      constraint ID_interventions primary key (id));
 
-create table type_mobilier_fournisseur (
-     id_fournisseur integer not null,
-     id_mobilier integer not null,
-     constraint ID_servire primary key (id_mobilier, id_fournisseur));
-
 create table signalements (
      id serial not null,
      date date not null,
@@ -135,14 +120,6 @@ alter table mobiliers add constraint FKassocie_FK
      foreign key (id_type_etat)
      references type_etats;
 
-alter table type_mobilier_fournisseur add constraint FKser_typ
-     foreign key (id_mobilier)
-     references type_mobiliers;
-
-alter table type_mobilier_fournisseur add constraint FKser_fou_FK
-     foreign key (id_fournisseur)
-     references fournisseurs;
-
 alter table signalements add constraint FKimpacter_FK
      foreign key (id_mobilier)
      references mobiliers;
@@ -179,9 +156,6 @@ create index FKconstitue_IND
 
 create index FKassocie_IND
      on mobiliers (id_type_etat);
-
-create index FKser_fou_IND
-     on type_mobilier_fournisseur (id_fournisseur);
 
 create index FKimpacter_IND
      on signalements (id_mobilier);

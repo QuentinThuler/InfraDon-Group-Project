@@ -1,4 +1,3 @@
--- Active: 1772721397266@@127.0.0.1@5432@infradon
 -- ÉTAPE 1 : CRÉATION DES RÔLES
 
 -- Rôle CITOYEN : Lecture seule sur les données publiques
@@ -25,17 +24,13 @@ GRANT CONNECT ON DATABASE infradon TO role_citoyen;
 -- Lecture sur l'inventaire du mobilier
 GRANT SELECT ON mobiliers TO role_citoyen;
 
--- Lecture sur les signalements (consultation uniquement)
-GRANT SELECT ON signalements TO role_citoyen;
-
+-- Lecture et écriture sur les signalements (consultation uniquement)
+GRANT SELECT, INSERT ON signalements TO role_citoyen;
 
 -- Accès en lecture aux tables de référence
 GRANT SELECT ON type_mobiliers TO role_citoyen;
 GRANT SELECT ON type_lieux TO role_citoyen;
 GRANT SELECT ON type_materiaux TO role_citoyen;
-GRANT SELECT ON type_etats TO role_citoyen;
-GRANT SELECT ON urgences TO role_citoyen;
-GRANT SELECT ON statut TO role_citoyen;
 
 
 -- RÔLE TECHNICIEN
@@ -105,7 +100,7 @@ GRANT role_citoyen TO consultation_publique;
 
 
 -- TECHNICIENS
--- Création d'utilisateurs techniciens (basés sur les noms dans le fichier interventions.csv)
+-- Création d'utilisateurs techniciens
 CREATE USER tech_pedro WITH PASSWORD 'pedro_tech2026!';
 CREATE USER tech_jeanmarc WITH PASSWORD 'jm_tech2026!';
 CREATE USER tech_koffi WITH PASSWORD 'koffi_tech2026!';
@@ -130,16 +125,3 @@ CREATE USER admin_backup
 -- Attribution du rôle administrateur
 GRANT role_administrateur TO admin_service_technique;
 GRANT role_administrateur TO admin_backup;
-
-
--- ÉTAPE 4 : PRIVILÈGES SPÉCIFIQUES ADDITIONNELS
-
--- Permettre aux techniciens de voir les autres techniciens (pour coordination)
-GRANT SELECT ON techniciens TO role_technicien;
-
--- Permettre aux citoyens de créer des signalements (mais pas de les modifier)
-GRANT INSERT ON signalements TO role_citoyen;
-
--- Permettre aux administrateurs de gérer les fournisseurs
--- (important pour le contexte : le fournisseur principal a fermé)
-GRANT ALL PRIVILEGES ON fournisseurs TO role_administrateur;
